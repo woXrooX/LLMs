@@ -1,11 +1,11 @@
 ---
 name: ste-writing
-description: Rewrite prose (docs, READMEs, PR descriptions, error messages, release notes, comments — never code) into ASD-STE100 Simplified Technical English to remove "AI slop". Use when asked to make writing not sound like AI, make docs clear or plain, enforce a controlled writing style, or write technical documentation that reads human. Two modes — strict (procedures/safety) and STE-flavored (general prose).
+description: Write or rewrite prose (explanations and answers, docs, READMEs, PR descriptions, error messages, release notes, comments — never code) in ASD-STE100 Simplified Technical English to remove "AI slop". Use when asked to explain something in STE or ASD-STE100 (including "80% of the way"), make writing not sound like AI, make docs clear or plain, enforce a controlled writing style, or write technical documentation that reads human. Two modes — strict (procedures/safety) and STE-flavored (general prose and explanations).
 ---
 
 # ste-writing
 
-Write prose in ASD-STE100 Simplified Technical English. This applies to documentation, READMEs, pull-request text, error messages, release notes, and comments. It does not apply to code, identifiers, or command syntax. It is not for marketing copy, essays, or anything that needs a voice — STE strips voice on purpose.
+Write prose in ASD-STE100 Simplified Technical English. This applies to explanations and answers, documentation, READMEs, pull-request text, error messages, release notes, and comments. It does not apply to code, identifiers, or command syntax. It is not for marketing copy, essays, or anything that needs a voice — STE strips voice on purpose.
 
 ## Rules
 
@@ -15,6 +15,9 @@ WORDS
 - Give each word one meaning. "fall" means to move down, not to decrease.
 - No marketing adjectives: seamless, robust, powerful, cutting-edge, effortless, world-class, next-generation, revolutionary.
 - American spelling.
+
+NOUNS
+- No noun clusters of more than three words. Write "the timeout setting of the connection pool", not "the connection pool timeout setting".
 
 VERBS
 - Active voice. "the parser reads the file", not "the file is read by the parser".
@@ -37,16 +40,19 @@ Write only the requested text. No preamble, no summary, no closing remarks.
 ## Modes
 
 - **strict** — procedures, runbooks, safety text, error messages: apply every rule and both length caps.
-- **STE-flavored** — general prose (READMEs, PR descriptions, docs): apply the sentence, paragraph, active-voice, and no-phrasal-verb discipline; relax the ~900-word dictionary lockdown so the text keeps enough range to read naturally.
+- **STE-flavored** ("80% of the way") — general prose and explanations (answers, READMEs, PR descriptions, docs): apply the sentence, paragraph, active-voice, and no-phrasal-verb discipline; relax the ~900-word dictionary lockdown so the text keeps enough range to read naturally.
+
+If the user names no mode, pick it by the type of text listed above.
 
 ## Self-lint (run before returning text)
 
-1. Any sentence over 20 words? Split it.
+1. Any instruction over 20 words, or any other sentence over 25? Split it.
 2. Any semicolon? Replace with a period.
 3. Any contraction? Expand it.
 4. Any passive voice with a known actor? Make it active.
 5. Any "-ing" main verb, nominalization ("perform an analysis"), or phrasal verb ("spin up")? Replace with a plain verb.
 6. Same thing named two ways? Pick one name.
+7. Any noun cluster of four or more words? Break it up with "of" or "for".
 
 The mechanical rules above are lintable and are what removes slop. Full STE also needs human judgment (the right technical noun, whether a sentence "makes good sense") — a checker cannot certify that, and slop is not about that. This skill fixes the FORM of slop. It cannot make a hollow paragraph true.
 

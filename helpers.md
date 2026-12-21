@@ -6,6 +6,17 @@
 - Fact check
 
 
+# Readable Answers (ASD-STE100 Simplified Technical English)
+- [Your prompt....] Explain it in ASD-STE100 Simplified Technical English, about 80% of the way: keep its sentence rules, relax its word list, leave code unchanged.
+
+- Rewrite your last answer in ASD-STE100 Simplified Technical English, about 80% of the way.
+
+- Why it works: LLMs already know this spec, so its name alone brings in all its rules. Full STE limits you to about 900 approved words plus technical terms, so the text reads robotic. "80% of the way" keeps the short, active, one-idea sentences and relaxes the word list.
+
+- Full rules: [Skills/ste-writing/SKILL.md](Skills/ste-writing/SKILL.md)
+
+
+
 # Can you give me full template
 - Can you give me a “maximal” 'XYZ thing name' template that demonstrates everything the spec allows?
 
